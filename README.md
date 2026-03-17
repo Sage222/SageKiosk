@@ -1,5 +1,5 @@
 # SageKiosk
-A PC version of Fully Kiosk (kind of)
+A PC Windows version of Fully Kiosk (kind of)
 
 
 What it does
@@ -42,3 +42,13 @@ TROUBLESHOOTING
   Ensure your plan has "Turn off the display" enabled.
 
 ============================================================
+
+What keeps it efficient
+
+Low frame rate — it only grabs a frame every 0.3 seconds (~3 fps), not 30fps like a video stream. The time.sleep(0.3) between checks gives the CPU a rest between each cycle.
+Greyscale + blur — frames are immediately downgraded from full colour to greyscale, cutting the data the CPU has to process by two thirds before the comparison even starts.
+Simple pixel diffing — the motion detection is basic maths (subtract one frame from another, count bright pixels). It's not running a neural network or any heavy AI — just arithmetic.
+OpenCV is C++ under the hood — even though the script is Python, OpenCV does all the image processing in compiled C++ code, which is very fast.
+
+What to realistically expect
+On a modern PC you'd likely see 1–5% CPU usage during idle monitoring, and a brief spike to maybe 10–15% for a fraction of a second when motion is detected and extra processing kicks in. RAM usage would sit around 50–100 MB.
